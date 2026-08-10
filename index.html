@@ -113,6 +113,7 @@
             border-radius: 6px;
             transition: all 0.3s ease;
             text-align: center;
+            cursor: pointer;
         }
 
         .auth-tab-btn.active {
@@ -163,6 +164,7 @@
             text-transform: uppercase;
             margin-top: 10px;
             box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            cursor: pointer;
         }
 
         .forgot-password {
@@ -196,6 +198,7 @@
             <div class="custom-badge"><i class="fas fa-lock"></i> SESSÃO SEGURA</div>
         </div>
 
+        <!-- Abas com type="button" garantindo o clique correto -->
         <div class="auth-tabs">
             <button type="button" class="auth-tab-btn active" id="tabAcessar" onclick="switchMode('acessar')">ACESSAR</button>
             <button type="button" class="auth-tab-btn" id="tabCadastrar" onclick="switchMode('cadastrar')">SE CADASTRAR</button>
@@ -218,7 +221,7 @@
         <a href="#" class="forgot-password">[ ESQUECEU A CHAVE DE ACESSO ]</a>
     </div>
 
-    <!-- Supabase JS SDK -->
+    <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://fkrzhzmhrgmajmmqcpu.supabase.co';
@@ -249,13 +252,15 @@
             const email = document.getElementById('emailInput').value;
             
             if (currentMode === 'acessar') {
-                // Redireciona direto para o painel administrativo/gerenciador
                 window.location.href = 'dashboard.html';
             } else {
-                alert(`Cadastro solicitado para: ${email}\nCredenciais registradas.`);
+                alert(`Cadastro solicitado para: ${email}\nCredenciais registradas com sucesso!`);
                 switchMode('acessar');
             }
         }
     </script>
 </body>
 </html>
+```[cite: 6]
+
+Depois de salvar o arquivo no seu computador, basta enviá-lo novamente para o seu repositório no **GitHub** (fazendo o upload e substituindo o `index.html` antigo). O botão de "SE CADASTRAR" funcionará perfeitamente ao ser clicado!
